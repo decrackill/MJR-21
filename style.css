@@ -505,6 +505,8 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 760px) {
+  .container { padding: 0 1.2rem; }
+
   .main-nav {
     position: fixed; top: 0; right: -100%;
     width: 78%; height: 100vh;
@@ -519,10 +521,55 @@ h1, h2, h3, h4 {
   .nav-toggle { display: flex; }
   .header-cta { display: none; }
 
+  .nav-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 99;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .nav-overlay.open { opacity: 1; pointer-events: auto; }
+
   .ideology-grid { grid-template-columns: 1fr; }
-  .cards-grid { grid-template-columns: 1fr; }
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
   .colors-grid { grid-template-columns: 1fr; }
-  .symbols-row { grid-template-columns: repeat(2, 1fr); }
+  .symbols-row { grid-template-columns: repeat(3, 1fr); }
   .footer-grid { grid-template-columns: 1fr; }
   .date-card { flex-direction: column; }
+
+  .section { padding: 4rem 0; }
+  .emblem { width: 150px; height: 150px; }
+  .emblem-core { width: 105px; height: 105px; }
+  .emblem-fist { width: 36px; height: 36px; }
+  .hero { padding: 7rem 1rem 3rem; min-height: auto; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 1rem; }
+
+  .hero-title { font-size: 1.8rem; }
+  .hero-sub { font-size: 1rem; }
+  .hero { padding: 6rem 1rem 2.5rem; }
+  .emblem { width: 120px; height: 120px; }
+  .emblem-core { width: 85px; height: 85px; }
+  .emblem-fist { width: 30px; height: 30px; }
+  .emblem-word { font-size: 0.8rem; }
+
+  .btn { padding: 0.7rem 1.3rem; font-size: 0.82rem; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; text-align: center; }
+
+  .cards-grid { grid-template-columns: 1fr; }
+  .symbols-row { grid-template-columns: repeat(2, 1fr); }
+
+  .section { padding: 3rem 0; }
+  .section h2 { font-size: 1.5rem; }
+
+  .ideology-card { padding: 1.5rem; }
+  .value-card { padding: 1.5rem 1.2rem; }
+
+  .demand-list li { flex-direction: column; gap: 0.6rem; }
+  .demand-num { align-self: flex-start; }
+
+  .manifesto { font-size: 1.05rem; }
 }

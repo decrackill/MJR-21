@@ -19,17 +19,26 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ===== MOBILE NAV TOGGLE ===== */
   const navToggle = document.getElementById('navToggle');
   const mainNav = document.getElementById('mainNav');
+  const navOverlay = document.getElementById('navOverlay');
+
+  const closeNav = () => {
+    navToggle.classList.remove('open');
+    mainNav.classList.remove('open');
+    navOverlay.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  };
 
   navToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
     navToggle.classList.toggle('open');
-    mainNav.classList.toggle('open');
+    navOverlay.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
   });
 
+  navOverlay.addEventListener('click', closeNav);
+
   mainNav.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      navToggle.classList.remove('open');
-      mainNav.classList.remove('open');
-    });
+    link.addEventListener('click', closeNav);
   });
 
   /* ===== SCROLL REVEAL ===== */
