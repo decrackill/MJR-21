@@ -403,7 +403,7 @@ h1, h2, h3, h4 {
 
 .symbols-row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.2rem;
   margin-top: 3rem;
   text-align: center;
@@ -572,4 +572,122 @@ h1, h2, h3, h4 {
   .demand-num { align-self: flex-start; }
 
   .manifesto { font-size: 1.05rem; }
+}
+
+/* ===== MODAL REDES SOCIALES ===== */
+.social-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,20,30,0.6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.social-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.social-modal {
+  position: relative;
+  background: var(--paper);
+  border-radius: var(--radius);
+  max-width: 440px;
+  width: 100%;
+  padding: 2.4rem 2rem 2rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.3s ease;
+}
+.social-modal-overlay.open .social-modal {
+  transform: translateY(0) scale(1);
+}
+
+.social-modal h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.social-modal-sub {
+  color: var(--ink-soft);
+  margin-bottom: 1.6rem;
+}
+
+.social-modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--cream-soft);
+  color: var(--ink);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+.social-modal-close:hover { background: var(--line); }
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.social-link:hover {
+  border-color: var(--navy);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(20,45,84,0.1);
+}
+
+.social-icon {
+  flex-shrink: 0;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--cream-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy-deep);
+  overflow: hidden;
+}
+/* Pega aquí el <svg> o <img> de cada red dentro del span correspondiente (data-icon="discord|x|tiktok|instagram") */
+.social-icon svg, .social-icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.social-text { display: flex; flex-direction: column; }
+.social-text strong {
+  font-family: var(--ff-display);
+  font-size: 0.98rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.social-text small {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  .social-modal { padding: 2rem 1.4rem 1.6rem; }
 }

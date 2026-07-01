@@ -79,4 +79,32 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ===== FOOTER YEAR ===== */
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  /* ===== MODAL REDES SOCIALES ===== */
+  const joinBtn = document.getElementById('joinBtn');
+  const socialModalOverlay = document.getElementById('socialModalOverlay');
+  const socialModalClose = document.getElementById('socialModalClose');
+
+  const openSocialModal = () => {
+    socialModalOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeSocialModal = () => {
+    socialModalOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  if (joinBtn) joinBtn.addEventListener('click', openSocialModal);
+  if (socialModalClose) socialModalClose.addEventListener('click', closeSocialModal);
+
+  socialModalOverlay.addEventListener('click', (e) => {
+    if (e.target === socialModalOverlay) closeSocialModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && socialModalOverlay.classList.contains('open')) {
+      closeSocialModal();
+    }
+  });
+
 });
