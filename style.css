@@ -2,20 +2,20 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --cream: #f4efe2;
-  --paper: #fbf8f0;
-  --cream-soft: #ece4d0;
-  --navy: #142d54;
-  --navy-deep: #0c1f3c;
-  --gold: #c79a2e;
-  --gold-light: #e0bb52;
-  --red: #9e2a2b;
-  --red-deep: #7a1f20;
-  --green: #34552f;
-  --black: #181614;
-  --ink: #2b2620;
-  --ink-soft: #5a5345;
-  --line: rgba(20,45,84,0.14);
+  --cream: #fafafa;
+  --paper: #ffffff;
+  --cream-soft: #f2f2f2;
+  --navy: #1a4da0;
+  --navy-deep: #0f3175;
+  --gold: #f5c200;
+  --gold-light: #ffd740;
+  --red: #e8201a;
+  --red-deep: #c41410;
+  --green: #1b8a2e;
+  --black: #111111;
+  --ink: #1a1a1a;
+  --ink-soft: #555555;
+  --line: rgba(26,77,160,0.13);
   --radius: 10px;
   --maxw: 1180px;
   --ff-display: 'Oswald', sans-serif;
